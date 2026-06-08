@@ -1,0 +1,159 @@
+<div class="min-h-screen bg-surface-950 p-6 flex justify-center">
+    <div class="w-full max-w-5xl space-y-6">
+        <div class="flex items-center justify-between">
+            <button
+                pButton
+                icon="pi pi-arrow-left"
+                label="Back to Owners"
+                class="p-button-text p-button-secondary text-surface-400 hover:text-white"
+            ></button>
+
+            <div class="flex items-center gap-3">
+                @if (ownerData.status === 'PENDING') {
+                    <button
+                        pButton
+                        label="Reject Application"
+                        class="bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/30 px-4 py-2 rounded-xl text-sm font-medium transition-colors"
+                    ></button>
+                    <button
+                        pButton
+                        label="Approve Owner"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors"
+                    ></button>
+                }
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div
+                class="md:col-span-1 bg-surface-900 border border-surface-800 rounded-2xl p-6 shadow-xl flex flex-col items-center text-center justify-between min-h-[320px]"
+            >
+                <div class="w-full">
+                    <div
+                        class="w-20 h-20 rounded-2xl bg-primary-500/10 border border-primary-500/20 flex items-center justify-center mx-auto mb-4"
+                    >
+                        <i class="pi pi-building text-3xl text-primary-400"></i>
+                    </div>
+
+                    <h2 class="text-xl font-bold text-white tracking-tight">
+                        {{ ownerData.businessName }}
+                    </h2>
+                    <p class="text-surface-400 text-xs mt-1">User ID: {{ ownerData.userId }}</p>
+                </div>
+
+                <div class="w-full pt-4 border-t border-surface-800 mt-4">
+                    <div class="text-xs text-surface-400 mb-2 font-medium">Account Status</div>
+                    <span
+                        [ngClass]="{
+                            'bg-green-500/10 text-green-400 border-green-500/20':
+                                ownerData.status === 'APPROVED',
+                            'bg-yellow-500/10 text-yellow-400 border-yellow-500/20':
+                                ownerData.status === 'PENDING',
+                            'bg-red-500/10 text-red-400 border-red-500/20':
+                                ownerData.status === 'REJECTED',
+                            'bg-purple-500/10 text-purple-400 border-purple-500/20':
+                                ownerData.status === 'SUSPENDED',
+                        }"
+                        class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold border tracking-wide uppercase"
+                    >
+                        {{ ownerData.status }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 space-y-6">
+                <div class="bg-surface-900 border border-surface-800 rounded-2xl p-6 shadow-xl">
+                    <h3
+                        class="text-sm font-semibold text-surface-400 uppercase tracking-wider mb-4"
+                    >
+                        Government Identifiers
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-surface-950 border border-surface-850 p-4 rounded-xl">
+                            <div class="text-xs text-surface-500 font-medium uppercase">
+                                Permanent Account Number (PAN)
+                            </div>
+                            <div
+                                class="text-base font-mono font-semibold text-white mt-1.5 tracking-wider"
+                            >
+                                {{ ownerData.panNumber }}
+                            </div>
+                        </div>
+
+                        <div class="bg-surface-950 border border-surface-850 p-4 rounded-xl">
+                            <div class="text-xs text-surface-500 font-medium uppercase">
+                                GST Identification Number
+                            </div>
+                            <div
+                                class="text-base font-mono font-semibold text-white mt-1.5 tracking-wider"
+                            >
+                                {{ ownerData.gstNumber }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface-900 border border-surface-800 rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-sm font-semibold text-surface-400 uppercase tracking-wider">
+                            Uploaded Documentation Documentation
+                        </h3>
+                        <span class="text-xs text-surface-500 font-medium"
+                            >{{ ownerData.ownerDocs.length }} Total Files</span
+                        >
+                    </div>
+
+                    <div class="space-y-3">
+                        @for (doc of ownerData.ownerDocs; track doc.id) {
+                            <div
+                                class="flex items-center justify-between bg-surface-950 border border-surface-850 p-4 rounded-xl hover:border-surface-700 transition-colors"
+                            >
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-surface-900 flex items-center justify-center border border-surface-800"
+                                    >
+                                        <i class="pi pi-file-pdf text-red-400 text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-medium text-white">
+                                            {{ doc.docType }} File
+                                        </div>
+                                        <div class="text-xs text-surface-500 mt-0.5">
+                                            Reference Tracking ID: #{{ doc.id }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-4">
+                                    <span
+                                        [ngClass]="{
+                                            'text-green-400 bg-green-500/5 border-green-500/10':
+                                                doc.status === 'APPROVED',
+                                            'text-yellow-400 bg-yellow-500/5 border-yellow-500/10':
+                                                doc.status === 'PENDING',
+                                            'text-red-400 bg-red-500/5 border-red-500/10':
+                                                doc.status === 'REJECTED',
+                                        }"
+                                        class="px-2.5 py-0.5 border text-xs font-medium rounded-md"
+                                    >
+                                        {{ doc.status }}
+                                    </span>
+
+                                    <a
+                                        [href]="doc.docUrl"
+                                        target="_blank"
+                                        pButton
+                                        class="p-button-text p-button-secondary bg-surface-900 hover:bg-surface-800 border border-surface-800 text-xs px-3 py-1.5 rounded-lg text-surface-200 hover:text-white flex items-center gap-1.5 no-underline"
+                                    >
+                                        <i class="pi pi-eye text-xs"></i> View File
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
